@@ -1,0 +1,130 @@
+<html lang="fa"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Theory Facts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="auth-buttons">
+      <button onclick="toggleForm('login')">ورود</button>
+      <button onclick="toggleForm('signup')">ثبت نام</button>
+    </div>
+  </div>
+
+  <!-- فرم‌های ورود و ثبت نام (پنهان به طور پیش‌فرض) -->
+  <div id="loginForm" class="auth-form hidden">
+    <input type="text" id="loginUsername" placeholder="نام کاربری">
+    <input type="password" id="loginPassword" placeholder="رمز عبور">
+    <button onclick="login()">ورود</button>
+  </div>
+
+  <div id="signupForm" class="auth-form hidden">
+    <input type="text" id="signupUsername" placeholder="نام کاربری">
+    <input type="password" id="signupPassword" placeholder="رمز عبور">
+    <button onclick="signup()">ثبت نام</button>
+  </div>
+
+  <div class="container">
+    <div class="header-controls">
+      <button id="darkModeToggle" class="theme-toggle">🌙</button>
+      <div id="userControls" class="user-controls" style="display:none;">
+        <button id="logoutBtn" class="logout-btn">خروج</button>
+      </div>
+    </div>
+    
+    <h1>🍏Apple Theory Facts🍎</h1>
+    <p id="loginStatus"></p>
+    
+    <div class="fact-generator">
+      <select id="topicSelect">
+        <option value="any">هر موضوعی</option>
+        <optgroup label="🔬 علوم">
+          <option value="astronomy">نجوم و فضا</option>
+          <option value="biology">زیست‌شناسی و علوم زندگی</option>
+          <option value="physics">فیزیک و ماده</option>
+          <option value="chemistry">شیمی و عناصر</option>
+          <option value="earth-science">زمین‌شناسی و علوم زمین</option>
+          <option value="medical">پزشکی و سلامت</option>
+        </optgroup>
+        <optgroup label="🐾 حیوانات و طبیعت">
+          <option value="mammals">پستانداران</option>
+          <option value="birds">پرندگان</option>
+          <option value="marine-life">زیست دریایی</option>
+          <option value="insects">حشرات و حشره‌ها</option>
+          <option value="plants">گیاهان و گیاه‌شناسی</option>
+          <option value="ecosystems">اکوسیستم‌ها</option>
+        </optgroup>
+        <optgroup label="📚 تاریخ و فرهنگ">
+          <option value="ancient-history">تمدن‌های باستانی</option>
+          <option value="modern-history">تاریخ مدرن</option>
+          <option value="world-cultures">فرهنگ‌های جهان</option>
+          <option value="archaeology">باستان‌شناسی</option>
+        </optgroup>
+        <optgroup label="💻 فناوری و نوآوری">
+          <option value="computers">کامپیوتر و اینترنت</option>
+          <option value="inventions">اختراعات</option>
+          <option value="engineering">مهندسی</option>
+          <option value="space-tech">فناوری فضایی</option>
+        </optgroup>
+        <optgroup label="🌍 جغرافیا و سفر">
+          <option value="countries">کشورها و شهرها</option>
+          <option value="landmarks">جاذبه‌های دیدنی</option>
+          <option value="weather">آب و هوا و اقلیم</option>
+        </optgroup>
+        <optgroup label="🍕 غذا و آشپزی">
+          <option value="cuisine">غذاهای جهان</option>
+          <option value="ingredients">مواد و تغذیه</option>
+          <option value="cooking-history">تاریخچه آشپزی</option>
+        </optgroup>
+        <optgroup label="🎨 هنر و سرگرمی">
+          <option value="music">موسیقی</option>
+          <option value="movies">فیلم و سینما</option>
+          <option value="literature">ادبیات</option>
+          <option value="art">هنرهای تجسمی</option>
+        </optgroup>
+        <optgroup label="🏃 ورزش و بدن انسان">
+          <option value="sports">ورزش</option>
+          <option value="human-body">بدن انسان</option>
+          <option value="psychology">روانشناسی</option>
+        </optgroup>
+      </select>
+      <div class="button-group">
+        <button id="generateBtn">
+          <span id="btnText">تولید فکت</span>
+          <span id="btnLoader" class="loader hidden">⏳</span>
+        </button>
+      </div>
+      <p class="keyboard-hint">برای تولید فکت ضربه بزنید. برای تولید فکت تصادفی "هر موضوعی" را انتخاب کنید 💡</p>
+    </div>
+    
+    <div id="factContainer" class="fact-container">
+      <p id="factDisplay"></p>
+      <div id="factActions" class="fact-actions hidden">
+        <button id="favoriteBtn" class="action-btn">❤️ افزودن به علاقه‌مندی‌ها</button>
+        <button id="shareBtn" class="action-btn">📋 کپی</button>
+      </div>
+      <div class="nav-links">
+        <a id="statsLink" href="stats.html" style="display:none;">📊 مشاهده آمار من</a>
+        <a id="favoritesLink" href="#" style="display:none;" onclick="toggleFavorites()">❤️ علاقه‌مندی‌های من</a>
+        <a id="historyLink" href="#" style="display:none;" onclick="toggleHistory()">📜 تاریخچه</a>
+        <a href="devlog.html">📝 گزارش توسعه</a>
+      </div>
+    </div>
+
+    <div id="favoritesSection" class="favorites-section hidden">
+      <h3>❤️ فکت‌های مورد علاقه شما</h3>
+      <input type="text" id="favoritesSearch" placeholder="🔍 جستجو در علاقه‌مندی‌ها..." class="search-input">
+      <div id="favoritesList" class="favorites-list"></div>
+    </div>
+
+    <div id="historySection" class="favorites-section hidden">
+      <h3>📜 فکت‌های اخیر</h3>
+      <input type="text" id="historySearch" placeholder="🔍 جستجو در تاریخچه فکت‌ها..." class="search-input">
+      <div id="historyList" class="favorites-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
